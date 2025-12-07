@@ -54,4 +54,9 @@ async def generate_story(request: StoryRequest):
 # Health check endpoint
 @app.get("/health")
 async def health_check():
+
     return {"status": "healthy", "service": "story-generator"}
+
+if __name__ == "__main__":
+    port = int(os.getenv("PORT", 8000))
+    uvicorn.run("main:app", host="0.0.0.0", port=port)
