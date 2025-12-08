@@ -9,16 +9,9 @@ import os
 
 app = FastAPI(title="StoryStudio AI Backend")
 
-allowed_origins = [
-    "http://localhost:3000",
-    "http://localhost:8000",
-    "https://your-app.onrender.com",  # Your Render URL
-    "https://*.onrender.com",  # Wildcard for all Render apps
-]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=allowed_origins,  # Use the list above
+    allow_origins=["*"],  
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -67,4 +60,5 @@ async def health_check():
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 8000))
     uvicorn.run("main:app", host="0.0.0.0", port=port)
+
 
